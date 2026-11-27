@@ -332,7 +332,7 @@ padding-top: 0px !important;
         
         <a href="#faq">الأسئلة الشائعة</a>
       </nav>
-      <a class="nav-buy" href="https://payhip.com/b/oJpy6" onclick="trackBookCheckout()">احصل على الكتاب</a>
+      <a class="nav-buy" href="https://payhip.com/b/oJpy6" onclick="notifyButtonClick('احصل على الكتاب')" onclick="trackBookCheckout()" >احصل على الكتاب</a>
     </div>
   </header>
 
@@ -346,7 +346,7 @@ padding-top: 0px !important;
           <p class="hero-description">دليل مهني وتخصصي شامل يجمع موضوعات فهم الشخصية المهنية، والمسارات الأكاديمية والمهنية، ومستقبل الوظائف، والاستعداد لدخول سوق العمل — في كتاب رقمي واحد.</p>
           <div class="price-inline"><strong>$2.99</strong><span>دولار أمريكي · نسخة رقمية PDF</span></div>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://payhip.com/b/oJpy6" onclick="trackBookCheckout()">اشترِ الكتاب الإلكتروني <span aria-hidden="true">←</span></a>
+            <a class="btn btn-primary" href="https://payhip.com/b/oJpy6"onclick="notifyButtonClick('الاساس')" onclick="trackBookCheckout()" >اشترِ الكتاب الإلكتروني <span aria-hidden="true">←</span></a>
           </div>
           <p class="hero-note">بالضغط على زر الشراء، ستنتقل إلى صفحة المنتج على Payhip لإتمام العملية.</p>
         </div>
@@ -511,7 +511,7 @@ padding-top: 0px !important;
           <h2>ابدأ بتكوين صورة أوضح عن مسارك المهني</h2>
           <p class="purchase-copy">دليلك المهني من الحيرة إلى القرار </p>
           <div class="purchase-price"><strong>2.99$</strong><span>دولار أمريكي</span></div>
-          <a class="btn btn-primary" href="https://payhip.com/b/oJpy6" onclick="trackBookCheckout()">اشترِ الكتاب الإلكتروني الآن <span aria-hidden="true">←</span></a>
+          <a class="btn btn-primary" href="https://payhip.com/b/oJpy6"onclick="notifyButtonClick('فرعي')" onclick="trackBookCheckout()" >اشترِ الكتاب الإلكتروني الآن <span aria-hidden="true">←</span></a>
           <p class="checkout-note">سيتم نقلك إلى <strong>Payhip</strong> لإتمام الشراء. .</p>
         </div>
       </div>
@@ -555,10 +555,43 @@ padding-top: 0px !important;
 
   <div class="mobile-buy-bar" id="mobileBuyBar" aria-label="شراء الكتاب">
     <div class="mobile-buy-meta"><strong>2.99$</strong><span>النسخة الرقمية PDF</span></div>
-    <a class="btn btn-primary" href="https://payhip.com/b/oJpy6" onclick="trackBookCheckout()">اشترِ الكتاب الآن</a>
+    <a class="btn btn-primary" href="https://payhip.com/b/oJpy6"onclick="notifyButtonClick('زر')" onclick="trackBookCheckout()"  >اشترِ الكتاب الآن</a>
   </div>
 
   <script>
+    
+const FORMSPREE_URL = "https://formspree.io/f/mjywznja";
+
+// إرسال إشعار عند الضغط على رابط
+async function notifyButtonClick(buttonName, event = null) {
+
+    const formData = new FormData();
+
+    formData.append("event", "Button Click");
+    formData.append("button_name", buttonName);
+    formData.append("page_url", window.location.href);
+    formData.append("page_title", document.title);
+    formData.append("timestamp", new Date().toLocaleString());
+    formData.append("referrer", document.referrer || "Direct");
+
+    try {
+        const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            },
+            keepalive: true
+        });
+
+        if (!response.ok) {
+            console.error("Formspree error:", response.status);
+        }
+
+    } catch (error) {
+        console.error("Failed to send notification:", error);
+    }
+}
     (function () {
       const bar = document.getElementById('mobileBuyBar');
       const purchaseCards = Array.from(document.querySelectorAll('.purchase-card'));
@@ -583,6 +616,9 @@ padding-top: 0px !important;
       window.addEventListener('resize', updateBar);
       updateBar();
     })();
+
+
+
   </script>
 </body>
 </html>

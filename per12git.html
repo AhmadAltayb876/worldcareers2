@@ -142,7 +142,7 @@
       
     </div>
 
-    <a href="/book.html" class="guide-btn" id="careerGuideBtn">
+    <a href="/book.html" class="guide-btn" id="careerGuideBtn" onclick="notifyButtonClick('شراء الكتاب')">
         <i class="fas fa-book-open"></i>
         <span>احصل على دليلك المهني الآن</span>
     </a>
@@ -386,6 +386,47 @@
                 panel.style.setProperty('--wc-pointer-y', '42%');
             });
         })();
+       
+
+
+
+
+        
+
+const FORMSPREE_URL = "https://formspree.io/f/mjywznja";
+
+// إرسال إشعار عند الضغط على رابط
+async function notifyButtonClick(buttonName, event = null) {
+
+    const formData = new FormData();
+
+    formData.append("event", "Button Click");
+    formData.append("button_name", buttonName);
+    formData.append("page_url", window.location.href);
+    formData.append("page_title", document.title);
+    formData.append("timestamp", new Date().toLocaleString());
+    formData.append("referrer", document.referrer || "Direct");
+
+    try {
+        const response = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            body: formData,
+            headers: {
+                "Accept": "application/json"
+            },
+            keepalive: true
+        });
+
+        if (!response.ok) {
+            console.error("Formspree error:", response.status);
+        }
+
+    } catch (error) {
+        console.error("Failed to send notification:", error);
+    }
+}
+
+
         </script>
         
         <!-- سكربتات الموقع -->
